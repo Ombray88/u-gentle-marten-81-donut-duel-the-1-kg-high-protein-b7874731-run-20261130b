@@ -20,4 +20,10 @@ TIPS:
 3. Fry 3-4 at a time and drain on a rack, not paper, so they stay crisp outside and soft inside.`;
 
 fs.mkdirSync('/output', { recursive: true });
+
+if (RECIPE.length < 1 || RECIPE.length > 1000) {
+  throw new Error(`Invalid recipe length: ${RECIPE.length} chars (must be between 1 and 1000)`);
+}
+console.log('Entry length: ' + RECIPE.length + ' chars');
+
 fs.writeFileSync('/output/entry.txt', RECIPE, 'utf8');
